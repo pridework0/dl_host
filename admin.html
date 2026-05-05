@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DL Technologies - Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0ea5e9;
+            --sky-blue: #38bdf8;
+            --bg-white: #f8fafc;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --border-light: rgba(14, 165, 233, 0.15);
+        }
+        body {
+            background-color: var(--bg-white);
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+        }
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-light);
+        }
+        .btn-primary {
+            background-color: var(--sky-blue);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #0284c7;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.35);
+        }
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .admin-dashboard {
+            display: none;
+        }
+        .login-form {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-container" class="login-container">
+        <div class="glass p-8 rounded-2xl shadow-2xl max-w-md w-full">
+            <div class="text-center mb-8">
+                <i class="fas fa-shield-alt text-4xl text-sky-500 mb-4"></i>
+                <h1 class="text-2xl font-bold text-slate-800">Admin Login</h1>
+                <p class="text-slate-600">Enter your credentials to access the dashboard</p>
+            </div>
+
+            <form id="login-form" class="space-y-6">
+                <div>
+                    <label for="username" class="block text-sm font-medium text-slate-700 mb-2">Username</label>
+                    <input type="text" id="username" name="username" required
+                           class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition">
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-medium text-slate-700 mb-2">Password</label>
+                    <input type="password" id="password" name="password" required
+                           class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition">
+                </div>
+
+                <button type="submit" class="btn-primary w-full py-3 rounded-lg font-semibold">
+                    <i class="fas fa-sign-in-alt mr-2"></i> Login
+                </button>
+            </form>
+
+            <div id="error-message" class="mt-4 text-red-600 text-center hidden">
+                <i class="fas fa-exclamation-triangle mr-2"></i>
+                Invalid username or password
+            </div>
+        </div>
+    </div>
+
+    <div id="admin-dashboard" class="admin-dashboard">
+        <nav class="glass border-b border-slate-200 p-4">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <h1 class="text-xl font-bold text-slate-800">DL Technologies - Admin Dashboard</h1>
+                <button id="logout-btn" class="text-slate-600 hover:text-sky-500 transition">
+                    <i class="fas fa-sign-out-alt mr-2"></i> Logout
+                </button>
+            </div>
+        </nav>
+
+        <main class="max-w-7xl mx-auto p-6">
+            <!-- Statistics Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
+                <div class="stat-card p-6 rounded-xl">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-slate-600 text-sm">Active Users</p>
+                            <p class="text-3xl font-bold text-slate-800" id="active-users">0</p>
+                        </div>
+                        <i class="fas fa-users text-3xl text-sky-500"></i>
+                    </div>
+                    <div class="mt-4 flex items-center">
+                        <span class="text-green-600 text-sm font-medium">
+                            <i class="fas fa-arrow-up mr-1"></i> +12.5%
+                        </span>
+                        <span class="text-slate-500 text-sm ml-2">vs last month</span>
+                    </div>
+                </div>
+
+                <div class="stat-card p-6 rounded-xl">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-slate-600 text-sm">Total Visitors</p>
+                            <p class="text-3xl font-bold text-slate-800" id="total-visitors">0</p>
+                        </div>
+                        <i class="fas fa-eye text-3xl text-green-500"></i>
+                    </div>
+                    <div class="mt-4 flex items-center">
+                        <span class="text-green-600 text-sm font-medium">
+                            <i class="fas fa-arrow-up mr-1"></i> +8.2%
+                        </span>
+                        <span class="text-slate-500 text-sm ml-2">vs last month</span>
+                    </div>
+                </div>
+
+                <div class="stat-card p-6 rounded-xl">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-slate-600 text-sm">Page Views</p>
+                            <p class="text-3xl font-bold text-slate-800" id="page-views">0</p>
+                        </div>
+                        <i class="fas fa-chart-line text-3xl text-purple-500"></i>
+                    </div>
+                    <div class="mt-4 flex items-center">
+                        <span class="text-green-600 text-sm font-medium">
+                            <i class="fas fa-arrow-up mr-1"></i> +15.3%
+                        </span>
+                        <span class="text-slate-500 text-sm ml-2">vs last month</span>
+                    </div>
+                </div>
+
+                <div class="stat-card p-6 rounded-xl">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-slate-600 text-sm">Conversion Rate</p>
+                            <p class="text-3xl font-bold text-slate-800" id="conversion-rate">0%</p>
+                        </div>
+                        <i class="fas fa-percentage text-3xl text-orange-500"></i>
+                    </div>
+                    <div class="mt-4 flex items-center">
+                        <span class="text-green-600 text-sm font-medium">
+                            <i class="fas fa-arrow-up mr-1"></i> +0.5%
+                        </span>
+                        <span class="text-slate-500 text-sm ml-2">vs last month</span>
+                    </div>
+                </div>
+
+                <div class="stat-card p-6 rounded-xl">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-slate-600 text-sm">Avg. Time Spent</p>
+                            <p class="text-3xl font-bold text-slate-800" id="avg-time-spent">0s</p>
+                        </div>
+                        <i class="fas fa-clock text-3xl text-blue-500"></i>
+                    </div>
+                    <div class="mt-4 flex items-center">
+                        <span class="text-green-600 text-sm font-medium">
+                            <i class="fas fa-arrow-up mr-1"></i> +8.7%
+                        </span>
+                        <span class="text-slate-500 text-sm ml-2">vs last month</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts and Analytics -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="stat-card p-6 rounded-xl">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">User Growth Trend</h3>
+                    <div class="h-64 flex items-center justify-center bg-slate-50 rounded-lg">
+                        <div class="text-center">
+                            <i class="fas fa-chart-bar text-4xl text-slate-400 mb-2"></i>
+                            <p class="text-slate-500">Growth Chart</p>
+                            <p class="text-sm text-slate-400">Interactive chart would be displayed here</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card p-6 rounded-xl">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">Popular Pages</h3>
+                    <div class="space-y-4 popular-pages">
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-700">Home Page</span>
+                            <span class="text-slate-500">45.2%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-700">Learn Coding</span>
+                            <span class="text-slate-500">28.7%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-700">Banner Templates</span>
+                            <span class="text-slate-500">15.6%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-700">Portfolio</span>
+                            <span class="text-slate-500">10.5%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div class="stat-card p-6 rounded-xl">
+                <h3 class="text-xl font-bold text-slate-800 mb-6">Admin Settings</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">New Username</label>
+                        <input type="text" id="new-username" placeholder="Enter new username"
+                               class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">New Password</label>
+                        <input type="password" id="new-password" placeholder="Enter new password"
+                               class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition">
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <button id="update-credentials" class="btn-primary px-6 py-3 rounded-lg font-semibold">
+                        <i class="fas fa-save mr-2"></i> Update Credentials
+                    </button>
+                </div>
+                <div id="update-message" class="mt-4 text-green-600 hidden">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    Credentials updated successfully!
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="analytics.js"></script>
+    <script>
+        // Load admin credentials from localStorage or set defaults
+        let adminCredentials = { username: 'master', password: 'pride08' };
+        try {
+            const storedCredentials = JSON.parse(localStorage.getItem('adminCredentials'));
+            if (storedCredentials && storedCredentials.username && storedCredentials.password) {
+                adminCredentials = storedCredentials;
+            }
+        } catch (error) {
+            console.warn('Invalid stored admin credentials, using defaults.');
+        }
+
+        function updateStats() {
+            if (typeof AnalyticsTracker === 'undefined') {
+                console.warn('AnalyticsTracker not available yet');
+                return;
+            }
+
+            try {
+                const analyticsData = AnalyticsTracker.getAnalyticsData();
+
+                document.getElementById('active-users').textContent = analyticsData.activeUsers.toLocaleString();
+                document.getElementById('total-visitors').textContent = analyticsData.totalVisitors.toLocaleString();
+                document.getElementById('page-views').textContent = analyticsData.pageViews.toLocaleString();
+
+                const avgMinutes = Math.floor(analyticsData.avgTimeSpent / 60);
+                const avgSeconds = analyticsData.avgTimeSpent % 60;
+                const timeDisplay = avgMinutes > 0 ? `${avgMinutes}m ${avgSeconds}s` : `${avgSeconds}s`;
+                document.getElementById('avg-time-spent').textContent = timeDisplay;
+
+                const conversionRate = analyticsData.totalVisitors > 0 ?
+                    ((analyticsData.pageViews / analyticsData.totalVisitors) * 10).toFixed(1) : 0;
+                document.getElementById('conversion-rate').textContent = `${conversionRate}%`;
+
+                updatePopularPages(analyticsData.pageVisits);
+            } catch (error) {
+                console.error('Error updating stats:', error);
+            }
+        }
+
+        function updatePopularPages(pageVisits) {
+            const pages = Object.entries(pageVisits)
+                .sort(([, a], [, b]) => b - a)
+                .slice(0, 4);
+
+            const pageNames = {
+                '/dl3_tech.html': 'Home Page',
+                '/learn_code.html': 'Learn Coding',
+                '/banner_templates.html': 'Banner Templates',
+                '/dl2_tech.html': 'Portfolio',
+                '/': 'Home Page'
+            };
+
+            const totalViews = Object.values(pageVisits).reduce((sum, views) => sum + views, 0);
+            const pageElements = document.querySelectorAll('.popular-pages .flex.items-center.justify-between');
+
+            pages.forEach(([path, views], index) => {
+                const percentage = totalViews > 0 ? ((views / totalViews) * 100).toFixed(1) : 0;
+                const pageName = pageNames[path] || path.replace('/', '').replace('.html', '').replace('_', ' ');
+                if (pageElements[index]) {
+                    pageElements[index].querySelector('span:first-child').textContent = pageName;
+                    pageElements[index].querySelector('span:last-child').textContent = `${percentage}%`;
+                }
+            });
+        }
+
+        function initAdmin() {
+            const loginForm = document.getElementById('login-form');
+            const loginContainer = document.getElementById('login-container');
+            const adminDashboard = document.getElementById('admin-dashboard');
+            const errorMessage = document.getElementById('error-message');
+            const logoutBtn = document.getElementById('logout-btn');
+            const updateCredentialsBtn = document.getElementById('update-credentials');
+            const updateMessage = document.getElementById('update-message');
+
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+
+                if (username === adminCredentials.username && password === adminCredentials.password) {
+                    loginContainer.style.display = 'none';
+                    adminDashboard.style.display = 'block';
+                    errorMessage.classList.add('hidden');
+                    loginForm.reset();
+                    updateStats();
+                } else {
+                    errorMessage.classList.remove('hidden');
+                }
+            });
+
+            logoutBtn.addEventListener('click', function() {
+                adminDashboard.style.display = 'none';
+                loginContainer.style.display = 'flex';
+            });
+
+            updateCredentialsBtn.addEventListener('click', function() {
+                const newUsername = document.getElementById('new-username').value;
+                const newPassword = document.getElementById('new-password').value;
+
+                if (newUsername && newPassword) {
+                    adminCredentials.username = newUsername;
+                    adminCredentials.password = newPassword;
+                    localStorage.setItem('adminCredentials', JSON.stringify(adminCredentials));
+                    document.getElementById('new-username').value = '';
+                    document.getElementById('new-password').value = '';
+                    updateMessage.classList.remove('hidden');
+                    setTimeout(() => {
+                        updateMessage.classList.add('hidden');
+                    }, 3000);
+                }
+            });
+
+            setInterval(updateStats, 30000);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initAdmin);
+        } else {
+            initAdmin();
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn coding with tutorials for Vue.js, JavaScript, Python, HTML, C++ and many other languages. Become a pro with guided lessons and practice projects.">
+    <meta name="keywords" content="learn coding, vue js tutorial, javascript tutorial, python tutorial, html tutorial, c++ tutorial, programming lessons, coding bootcamp">
+    <meta name="author" content="DL Technologies">
+    <meta property="og:title" content="DL Technologies | Learn Coding with Tutorials">
+    <meta property="og:description" content="Learn Vue.js, JavaScript, Python, HTML, C++ and many more languages with guided tutorials and projects.">
+    <meta property="og:image" content="logo.png">
+    <meta property="og:url" content="https://dltechnologies.com/learn_code.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>DL Technologies | Learn Coding</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0ea5e9;
+            --sky-blue: #38bdf8;
+            --bg-white: #f8fafc;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --border-light: rgba(14, 165, 233, 0.15);
+            --toast-bg: rgba(255, 255, 255, 0.95);
+        }
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-white);
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+        }
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-light);
+        }
+        .btn-primary {
+            background-color: var(--sky-blue);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #0284c7;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.35);
+        }
+        .nav-link:hover {
+            color: var(--sky-blue);
+        }
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: var(--toast-bg);
+            color: var(--text-dark);
+            padding: 1rem 1.25rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            z-index: 60;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav class="fixed w-full z-50 glass top-0 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto flex justify-between items-center p-4">
+            <a href="dl3_tech.html" class="flex items-center">
+                <img src="logo.png" alt="DL Technologies Logo" class="h-10 w-auto">
+            </a>
+            <div class="hidden md:flex space-x-10 text-xs uppercase tracking-widest font-semibold text-slate-700">
+                <a href="dl3_tech.html" class="nav-link">Home</a>
+                <a href="dl3_tech.html#services" class="nav-link">Our Services</a>
+                <a href="dl3_tech.html#portfolio" class="nav-link">Portfolio</a>
+                <a href="dl3_tech.html#contact" class="nav-link">Contact</a>
+                <a href="learn_code.html" class="nav-link">Learn Coding</a>
+                <a href="banner_templates.html" class="nav-link">Banner Templates</a>
+            </div>
+            <a href="https://wa.me/250783899478" class="btn-primary px-6 py-2.5 rounded-full font-bold text-sm" rel="noopener noreferrer">GET A FREE QUOTE</a>
+        </div>
+    </nav>
+
+    <header class="relative min-h-screen flex items-center justify-center pt-28 pb-20 text-center px-6">
+        <div class="max-w-5xl mx-auto">
+            <p class="text-sky-500 uppercase tracking-[0.35em] text-sm mb-4">Learn Coding</p>
+            <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight mb-6 text-slate-800">Master Vue.js, JavaScript, Python, HTML, C++ and more.</h1>
+            <p class="text-slate-600 text-lg md:text-xl max-w-3xl mx-auto mb-10">Structured lessons, project-based tutorials, and quick practice cards designed for beginners and pros alike.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#courses" class="btn-primary px-8 py-4 rounded-xl font-bold text-base">Start Learning</a>
+                <a href="https://wa.me/250783899478?text=I'm%20interested%20in%20coding%20lessons." class="glass px-8 py-4 rounded-xl font-bold text-base text-slate-700 hover:bg-slate-100 transition" rel="noopener noreferrer">Talk to Mentor</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 pb-24">
+        <section id="courses" class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20">
+            <article class="glass rounded-3xl p-10 shadow-xl border border-slate-200">
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-sky-100 text-sky-600 text-sm uppercase tracking-widest mb-6">Vue.js</span>
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Vue.js</h2>
+                <p class="text-slate-600 mb-6">Build reactive single-page applications with Vue.js, component-driven UI, and fast development workflows.</p>
+                <a href="#vue" class="text-sky-500 font-semibold hover:underline">Learn Vue.js →</a>
+            </article>
+            <article class="glass rounded-3xl p-10 shadow-xl border border-slate-200">
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-sky-100 text-sky-600 text-sm uppercase tracking-widest mb-6">JavaScript</span>
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">JavaScript</h2>
+                <p class="text-slate-600 mb-6">Master modern JavaScript, DOM scripting, ES modules, and interactive web experiences from zero to advanced.</p>
+                <a href="#javascript" class="text-sky-500 font-semibold hover:underline">Learn JavaScript →</a>
+            </article>
+            <article class="glass rounded-3xl p-10 shadow-xl border border-slate-200">
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-sky-100 text-sky-600 text-sm uppercase tracking-widest mb-6">Python</span>
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Python</h2>
+                <p class="text-slate-600 mb-6">Get started with Python for web apps, scripting, automation, and data analysis with practical examples.</p>
+                <a href="#python" class="text-sky-500 font-semibold hover:underline">Learn Python →</a>
+            </article>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20">
+            <article class="glass rounded-3xl p-10 shadow-xl border border-slate-200">
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-sky-100 text-sky-600 text-sm uppercase tracking-widest mb-6">HTML</span>
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">HTML</h2>
+                <p class="text-slate-600 mb-6">Learn HTML fundamentals, semantic markup, accessibility best practices, and page structure for modern sites.</p>
+                <a href="#html" class="text-sky-500 font-semibold hover:underline">Learn HTML →</a>
+            </article>
+            <article class="glass rounded-3xl p-10 shadow-xl border border-slate-200">
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-sky-100 text-sky-600 text-sm uppercase tracking-widest mb-6">C++</span>
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">C++</h2>
+                <p class="text-slate-600 mb-6">Explore C++ fundamentals, object-oriented programming, and efficient coding for performance-critical applications.</p>
+                <a href="#cplusplus" class="text-sky-500 font-semibold hover:underline">Learn C++ →</a>
+            </article>
+            <article class="glass rounded-3xl p-10 shadow-xl border border-slate-200">
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-sky-100 text-sky-600 text-sm uppercase tracking-widest mb-6">More Languages</span>
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Many More</h2>
+                <p class="text-slate-600 mb-6">Continue into frameworks, backend languages, mobile dev, and new programming paradigms as you grow.</p>
+                <a href="#more" class="text-sky-500 font-semibold hover:underline">See All Topics →</a>
+            </article>
+        </section>
+
+        <section class="glass rounded-3xl p-12 border border-slate-200 shadow-2xl">
+            <div class="text-center mb-8">
+                <p class="text-sky-500 uppercase tracking-[0.35em] text-sm mb-4">Why Learn Here</p>
+                <h2 class="text-4xl font-extrabold text-slate-800">Practice-based tutorials built to make you a pro.</h2>
+            </div>
+            <div class="grid gap-6 sm:grid-cols-2">
+                <div class="p-6 rounded-3xl border border-slate-200 bg-slate-50">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-3">Project Lessons</h3>
+                    <p class="text-slate-600">Each course includes real projects, step-by-step instructions, and reusable code examples you can adapt immediately.</p>
+                </div>
+                <div class="p-6 rounded-3xl border border-slate-200 bg-slate-50">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-3">Regular Challenges</h3>
+                    <p class="text-slate-600">Sharpen your skills with short coding challenges designed to reinforce each lesson and build confidence.</p>
+                </div>
+                <div class="p-6 rounded-3xl border border-slate-200 bg-slate-50">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-3">Mentor Support</h3>
+                    <p class="text-slate-600">Get help when you need it via chat-ready support and direct messaging with the DL Technologies team.</p>
+                </div>
+                <div class="p-6 rounded-3xl border border-slate-200 bg-slate-50">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-3">Flexible Pace</h3>
+                    <p class="text-slate-600">Learn at your own speed, with resources for beginners and deeper tracks for advanced programmers.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 text-center text-slate-500 border-t border-slate-200">
+        <p class="text-sm">© 2026 DL Technologies. Learn coding with real tutorials and build your future.</p>
+    </footer>
+
+    <div id="learn-toast" class="toast">Learn coding with tutorials and become a PRO.</div>
+
+    <script src="analytics.js"></script>
+    <script>
+        const toast = document.getElementById('learn-toast');
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 5000);
+        }
+
+        function showLearnNotification() {
+            const message = 'Learn coding with tutorials and become a PRO.';
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification('DL Technologies', { body: message, icon: 'logo.png' });
+            } else if ('Notification' in window && Notification.permission !== 'denied') {
+                Notification.requestPermission().then(permission => {
+                    if (permission === 'granted') {
+                        new Notification('DL Technologies', { body: message, icon: 'logo.png' });
+                    } else {
+                        showToast(message);
+                    }
+                });
+            } else {
+                showToast(message);
+            }
+        }
+
+        setInterval(showLearnNotification, 30000);
+
+        // Admin shortcut (Ctrl+Shift+U)
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.shiftKey && e.key === 'U') {
+                e.preventDefault();
+                window.open('admin.html', '_blank');
+            }
+        });
+    </script>
+</body>
+</html>
